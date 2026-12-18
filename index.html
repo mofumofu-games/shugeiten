@@ -10,13 +10,13 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 "Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{font:inherit;font-weight:700;color:var(--dk);background:var(--paper);border:0;border-radius:8px;min-height:44px;padding:6px 18px;cursor:pointer}
 button:hover{background:#fff5dd}button:focus-visible,[role=button]:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
-[role=button]:focus:not(:focus-visible){outline:none}[hidden]{display:none!important}
+[role=button]:focus:not(:focus-visible){outline:none}[hidden]{display:none!important}.mb{display:none}@media(max-width:600px){.mb:not([hidden]){display:block}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
 main{height:100%;min-height:540px;display:grid;justify-content:center;grid-template:auto minmax(0,1fr) auto/minmax(0,600px);gap:8px;padding:8px 10px 10px}
 header{display:flex;align-items:center;gap:10px}h1{margin:0;font-size:21px;line-height:1.2;flex:1}
-header button{width:44px;padding:0;background:var(--pl);color:var(--ink)}header button:hover{background:#453757}
+header button{width:44px;flex:none;padding:0;background:var(--pl);color:var(--ink)}header button:hover{background:#453757}
 header svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.off .b1,button:not(.off) .b0{display:none}
 #stage{position:relative;justify-self:center;align-self:center;aspect-ratio:4/5;max-width:100%;max-height:100%;height:100%;overflow:hidden;border-radius:10px;background:#1d1a2b;user-select:none;-webkit-user-select:none}
 #room{display:block;width:100%;height:100%}
@@ -29,8 +29,8 @@ header svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:cur
 #msg{margin:0;line-height:1.6;white-space:pre-line}#msg.in{animation:in .5s}@keyframes in{from{opacity:0}}
 #act{align-self:flex-end}
 #bag{font-size:14px;color:#cdbfd6;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#bag button{font-size:14px;padding:4px 14px}
-@media(max-width:600px){main{gap:5px;padding:5px 6px 6px}h1{font-size:16px}header button{width:40px;min-height:40px}
-#talk{height:clamp(112px,21vh,156px);padding:7px 12px;gap:4px;font-size:15px}#msg{line-height:1.5}#act{min-height:38px;padding:4px 16px}
+@media(max-width:600px){main{gap:5px;padding:5px 6px 6px;min-height:420px}h1{font-size:16px}header button{width:40px;min-height:40px}header .mb{width:auto;padding:0 12px;font-size:14px}
+#talk{height:clamp(86px,15vh,120px);padding:6px 12px;gap:2px;font-size:15px;justify-content:flex-start}#bag{display:none!important}#act{position:sticky;bottom:0;box-shadow:0 -4px 10px var(--pl)}#msg{line-height:1.5}#act{min-height:38px;padding:4px 16px}
 #bag{font-size:12px;gap:6px 8px}#bag button{font-size:12px;min-height:32px;padding:2px 10px}#stage{border-radius:6px}}
 @media(min-width:900px){main{grid-template:auto auto 1fr/auto 300px;column-gap:26px;padding:16px}
 #stage{grid-row:1/4;grid-column:1;height:calc(100vh - 32px)}header{grid-column:2;align-items:flex-start}h1{font-size:34px}#talk{grid-column:2;grid-row:2;height:auto;min-height:230px;justify-content:flex-start;padding:18px 20px}}
@@ -46,7 +46,7 @@ header svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:cur
 .plain{background:#453757;color:var(--ink)}.plain:hover{background:#584870}
 </style>
 <main>
-<header><h1>閉店後の手芸店</h1><button id="snd" aria-label="音"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/><path class="b1" d="M17 9q2 3 0 6M20 6q4 6 0 12"/><path class="b0" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></header>
+<header><h1>閉店後の手芸店</h1><button id="bgb" class="mb" hidden>もちもの</button><button id="snd" aria-label="音"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/><path class="b1" d="M17 9q2 3 0 6M20 6q4 6 0 12"/><path class="b0" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></header>
 <div id="stage"><svg id="room" viewBox="0 0 800 1000" role="group" aria-label="夜の手芸店">
 <defs>
 <linearGradient id="wl" x2="0" y2="1"><stop stop-color="#3b3a5c"/><stop offset="1" stop-color="#2c2842"/></linearGradient>
@@ -141,7 +141,7 @@ let tk=0;const clock=setInterval(()=>{tk++;if($('veil').hidden&&!document.hidden
 const sndUI=()=>$('snd').classList.toggle('off',!on);
 /* ---- ことば ---- */
 function say(t,b,f){if(!b&&S.phase>=6&&!S.cleared){b='……';f=end}else if(!b&&S.cleared){b='おわりにする';f=end}const m=$('msg');m.textContent=t;m.classList.remove('in');void m.offsetWidth;m.classList.add('in');$('act').hidden=!b;if(b){$('act').textContent=b;$('act').onclick=()=>{$('act').hidden=true;f()}}}
-const bag=()=>{$('bag').hidden=S.phase<2;$('rc').hidden=!S.chart;$('rr').hidden=S.phase<3;$('rb').hidden=S.phase<4;$('ry').hidden=!S.yel;$('rm').hidden=S.phase<5};
+const bag=()=>{$('bag').hidden=S.phase<2;$('bgb').hidden=S.phase<2;$('rc').hidden=!S.chart;$('rr').hidden=S.phase<3;$('rb').hidden=S.phase<4;$('ry').hidden=!S.yel;$('rm').hidden=S.phase<5};
 let back;
 function card(h,then){back=document.activeElement;$('card').innerHTML=h;$('veil').hidden=false;const c=$('card').querySelector('[data-x]');if(c){c.onclick=()=>{shut();then?.()};c.focus({preventScroll:true})}}
 function shut(){$('veil').hidden=true;back?.focus?.({preventScroll:true})}
@@ -275,6 +275,9 @@ const diary=()=>card(`<p class="memo ${S.reveal?'':'torn'}">十二月○日　�
 先に編んでおくこと。
 予報は、雨・晴れ・雪。</p><p>扉の前で見つけた、日記の続き。</p>`:''}${X()}`);
 $('rd').onclick=()=>diary();
+$('bgb').onclick=()=>{const it=[['日記','rd'],['編み図','rc'],['赤い毛糸','rr'],['青い毛糸','rb'],['黄色い毛糸','ry'],['間取り図','rm']].filter(([,i])=>!$(i).hidden);
+  card(`<h2>もちもの</h2><div class="row">${it.map(([n,i])=>$(i).tagName==='BUTTON'?`<button class="plain" data-b="${i}">${n}</button>`:`<span style="padding:8px 4px">${n}</span>`).join('')}</div>${X('とじる')}`);
+  $('card').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{$(b.dataset.b).click()})};
 function found(){card(`<svg viewBox="0 0 400 190"><path d="M60 60h150l50-26h60v122h-60l-50-26H60z" fill="#e2574c"/><path d="M308 34h18v122h-18z" fill="#f6dca0"/><path d="M76 60v70M92 60v70M108 60v70" stroke="#a3332e" stroke-width="6"/><path d="M150 72h34v14h-34z" fill="#f4e6c8"/></svg><h2>引き出しが開いた</h2><p>中には懐中電灯と、やぶれた日記が1ページ。</p>${X('日記を読む')}`,()=>{const go=()=>{S.phase=1.5;save();blackout()};diary();$('card').querySelector('[data-x]').onclick=()=>{shut();go()}})}
 function blackout(){st.classList.add('black');bag();say('月が、雲にかくれた。\nなにも見えない。');sfx.odd();setTimeout(()=>say('月が、雲にかくれた。\nなにも見えない。','懐中電灯をつける',()=>{sfx.light();S.phase=2;save();st.classList.remove('black');apply();light(400,900);bag();say(S.reveal?'（みんな、いそいで前を向いた）':'カチッ。\n…さっきと、なにかがちがう気がする。\n明かりを動かして、部屋をしらべよう。')}),1500)}
 const A={
