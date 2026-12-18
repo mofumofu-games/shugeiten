@@ -134,7 +134,7 @@ let ac,on=true;try{on=localStorage.getItem('shugei-sound')!=='0'}catch{}
 const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()?.catch?.(()=>{})}catch{}};
 const tone=(f,t=.2,v=.06,type='sine',at=0,to)=>{if(!on||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+t);g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+Math.min(.03,t/4));g.gain.exponentialRampToValueAtTime(.0001,s+t);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+t)};
 const sfx={tap:()=>tone(440,.07,.04,'triangle'),no:()=>{tone(180,.1,.07,'square');tone(150,.12,.06,'square',.1)},open:()=>{tone(520,.08,.06,'triangle');tone(780,.2,.07,'triangle',.1);tone(140,.5,.06,'sawtooth',.2,90)},odd:()=>{tone(330,1.8,.05,'sine',0,311);tone(349,1.8,.04,'sine',0,330)},needle:()=>{tone(900,.03,.07,'square');tone(300,.06,.07,'square',.06)},light:()=>tone(1200,.03,.06,'square')};
-let tk=0;const clock=setInterval(()=>{tk++;if($('veil').hidden&&!document.hidden)tone(tk%2?1500:1250,.025,.018,'square')},1000);
+let tk=0;const clock=setInterval(()=>{tk++;if($('veil').hidden&&!document.hidden)tone(tk%2?880:760,.035,matchMedia('(pointer:coarse)').matches?.004:.007,'sine')},1000);
 const sndUI=()=>$('snd').classList.toggle('off',!on);
 /* ---- ことば ---- */
 function say(t,b,f){if(!b&&S.phase>=6&&!S.cleared){b='……';f=end}else if(!b&&S.cleared){b='おわりにする';f=end}const m=$('msg');m.textContent=t;m.classList.remove('in');void m.offsetWidth;m.classList.add('in');$('act').hidden=!b;if(b){$('act').textContent=b;$('act').onclick=()=>{$('act').hidden=true;f()}}}
