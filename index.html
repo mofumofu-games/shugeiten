@@ -24,7 +24,7 @@ header svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:cur
 #dark{position:absolute;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at var(--x,50%) var(--y,88%),#ffdf9a22 0,#ffdf9a10 13%,#0b0814c9 24%,#07050eec 38%,#07050ef2 100%)}
 .lit #dark{display:block}.black #dark{display:block;background:#050309}.reveal.lit #dark{background:radial-gradient(circle at var(--x,50%) var(--y,88%),#ffdf9a22 0,#ffdf9a10 14%,#0b08148c 28%,#07050eaa 100%)}
 .fr{display:none}.seen .fr{display:block}.seen .bk{display:none}
-.kd{display:none}.s6 .kd{display:block}.s6 .kf{display:none}.s7 #dark{display:none!important}.s7 #room{filter:brightness(1.12) saturate(1.1)}.pp{display:none}.pq .pp{display:block}.nw{display:none}.s4 .nw{display:block}.aft,.sew{display:none}.seen .aft{display:block}.seen .gone{display:none}.sewn .sew{display:block}.sfo{display:none}.s3 .sfo{display:block}.lid{display:none}.blink .lid{display:block}
+.kd{display:none}.s6 .kd{display:block}.s6 .kf{display:none}.s7 #dark{display:none!important}.s7 #room{filter:brightness(1.12) saturate(1.1)}.pp{display:none}.pq .pp{display:block}.wa{animation:wa 1.4s ease-in-out infinite alternate}@keyframes wa{from{opacity:.1}to{opacity:.7}}.nw{display:none}.s4 .nw{display:block}.aft,.sew{display:none}.seen .aft{display:block}.seen .gone{display:none}.sewn .sew{display:block}.sfo{display:none}.s3 .sfo{display:block}.lid{display:none}.blink .lid{display:block}
 #talk{background:var(--pl);border-radius:10px;padding:10px 16px;height:clamp(176px,30vh,230px);overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:6px}
 #msg{margin:0;line-height:1.6;white-space:pre-line}#msg.in{animation:in .5s}@keyframes in{from{opacity:0}}
 #act{align-self:flex-end}
@@ -210,7 +210,7 @@ function pzPiece(k){const v=VP[k],p=PZ[k],u=k==='bk'&&S.unf,d=u?v.f:v.d,N=u?[...
 <path d="${d}" fill="#f6ecd6" stroke="#7a5c45" stroke-width="2.5"/><g clip-path="url(#cp-${k})">${MAP}</g>
 <path d="M${v.g} 236v136M${v.g-7} 246l7-10 7 10M${v.g-7} 362l7 10 7-10" fill="none" stroke="#9a3b32" stroke-width="2.5"/>
 ${N.map(([x,y,n])=>[...Array(n)].map((_,i)=>`<path d="M${x-7} ${y+i*9}h14" stroke="#9a3b32" stroke-width="3"/>`).join('')).join('')}
-${k==='bk'&&!u?'<path d="M200 128V396" stroke="#9a3b32" stroke-width="2.5" stroke-dasharray="2 6"/><text x="206" y="244" font-size="17" font-weight="700" fill="#9a3b32">わ</text>':''}
+${k==='bk'&&!u?(p.ok?'<path class="wa" d="M200 128V396" stroke="#ffd27a" stroke-width="9" stroke-linecap="round" opacity=".55"/>':'')+'<path d="M200 128V396" stroke="#9a3b32" stroke-width="2.5" stroke-dasharray="2 6"/><text x="206" y="244" font-size="17" font-weight="700" fill="#9a3b32">わ</text>':''}
 <text x="${u?228:k==='bk'?223:v.t[0]}" y="${u?228:k==='bk'?184:v.t[1]}" text-anchor="middle" font-size="${k==='bk'&&!u?11:13}" font-weight="700" fill="#7a5c45" stroke="#f6ecd6" stroke-width="4" paint-order="stroke">${v.n}</text></g>`}
 function pzDraw(){const b=$('pzb');b.innerHTML=Object.keys(VP).filter(k=>!PZ[k].ok).concat([]).sort((a,c)=>(PZ[c].ok-PZ[a].ok)).map(pzPiece).join('');
   const lk=Object.keys(VP).filter(k=>PZ[k].ok).map(pzPiece).join('');b.insertAdjacentHTML('afterbegin',lk);
@@ -227,7 +227,7 @@ function pzTap(k){const p=PZ[k];if(p.ok){if(k==='bk'&&!S.unf){S.unf=1;sfx.open()
 function pzKey(e,k){const p=PZ[k],m={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
   if(e.key==='Enter'||e.key===' '){e.preventDefault();pzTap(k);$('pzb').querySelector(`[data-p=${k}]`)?.focus()}else if(m&&!p.ok){e.preventDefault();p.x+=m[0];p.y+=m[1];pzDraw();pzCheck(k);$('pzb').querySelector(`[data-p=${k}]`)?.focus()}}
 function pzCheck(k){const p=PZ[k],near=Math.hypot(p.x,p.y)<30;
-  if(near&&p.r===0){p.x=p.y=0;p.ok=1;sfx.open();pzDraw();pzSay(k==='bk'?(S.unf?'':'はまった。…でも、後ろ身頃は半分しかない。まん中の線に「わ」と書いてある。'):'ぴたり。合印がそろった。');pzWin()}
+  if(near&&p.r===0){p.x=p.y=0;p.ok=1;sfx.open();pzDraw();pzSay(k==='bk'?(S.unf?'':'はまった。…でも、後ろ身頃は半分しかない。\nまん中の点線に「わ」と書いてある。\n「わ」は、布を半分に折ったところのしるし。'):'ぴたり。合印がそろった。');pzWin()}
   else if(near)pzSay('形は合いそうだ。でも、地の目線がよこを向いている。');
   else{const o=k==='lf'?'rf':k==='rf'?'lf':'';if(o&&Math.hypot(p.x+VP[k].c[0]-VP[o].c[0],p.y)<40)pzSay('ここではないらしい。合印の数が合わない。')}
   save()}
@@ -293,7 +293,7 @@ rabbit:['うさぎのぬいぐるみ。うしろを向いている。\n片方の
 penguin:['ペンギンのぬいぐるみ。うしろを向いている。\n値札はついていない。','棚のはしに、クッキーのかけら。']};
 const H1=['引き出しの札、\nよみましたか？','コートのボタン、\n穴の数がみんなちがいます。\n（穴がない子もいます）','色見本は左から\nきいろ・あか・みどり・あお。\nさいしょは「3」、つぎは「4」。','これ以上おしえると\nてんちょうに\nおこられます。'];
 function sheep(){if(S.phase===1){const i=Math.min(S.hint,3);card(`<p class="memo">${H1[i]}</p><p>${['ひつじのぬいぐるみが、にこにことメモを持っている。','…メモの内容が、さっきと変わっている。','また変わっている。ひつじは、同じ笑顔のままだ。','ひつじは、にこにこしている。'][i]}</p>${X()}`);if(S.hint<3)S.hint++;save()}
-  else{const G=S.phase>=6?[['……','ひつじは、気まずそうに笑っている。']]:S.yel?[['マフラーは\n下から\n育ちます','聞いたことがある。'],['日記の天気と\nマフラーの段を\nくらべてみて','…くらべる？'],['雪の日は\nこたつの色','こたつの色？'],['てれるので\nもう ひみつ','…てれるので？']]:S.phase>=5?[['色見本、\nいい額でしょう','急に額の話？'],['額のうしろは\nみないで\nください','…みないで？'],['てれるので','…てれるので？']]:S.phase>=4&&!S.pc?[['コートの\nポケット、\nふくらんでいます','ポケット？'],['トルソーの\nコートです','念を押された。']]:S.phase>=4?[['地の目線は\nたてに\nそろえます','手芸店らしいヒントだ。'],['合印の数を\nかぞえてください','左右の見分け方らしい。'],['半分しかないものは\n「わ」で\nひらきます','わ？'],['てれるので\nここまで','…てれるので？']]:S.phase===3&&S.stop?[['からまった糸は\nおわりから\nたどるのも 手です','たしかに。'],['あかりは\nゆっくり\nうごかしてください','メモが、すこし丁寧になった。'],['はこから\n上に むかって\nたどっても いいです','なるほど。'],['まちがえると\nからまります。\nわたしも\nからまりました','…からまった？']]:S.phase>=3?[['みないで','字が、すこしふるえている。'],['てれるので','…てれるので？']]:S.chart?[['編み図は\n下の段から\n編みます','メモの字が、すこし得意げだ。'],['「―」が、うら目。\nよこ線だけ\nかぞえてください','また変わっている。'],['1段めは「5」。\n2段めは「2」。\n3段めは…\nじぶんで どうぞ','ひつじの手に、えんぴつの粉。'],['てれるので\nもう みないで','…てれるので？']]:[['みないで\n\n（毛糸の棚を\nみてください）','どっちなんだ。'],['ひだりの棚です。\nわたしの うしろ。','たしかに、うしろに毛糸の棚がある。']];
+  else{const G=S.phase>=6?[['……','ひつじは、気まずそうに笑っている。']]:S.yel?[['マフラーは\n下から\n育ちます','聞いたことがある。'],['日記の天気と\nマフラーの段を\nくらべてみて','…くらべる？'],['雪の日は\nこたつの色','こたつの色？'],['てれるので\nもう ひみつ','…てれるので？']]:S.phase>=5?[['色見本、\nいい額でしょう','急に額の話？'],['額のうしろは\nみないで\nください','…みないで？'],['てれるので','…てれるので？']]:S.phase>=4&&!S.pc?[['コートの\nポケット、\nふくらんでいます','ポケット？'],['トルソーの\nコートです','念を押された。']]:S.phase>=4?[['地の目線は\nたてに\nそろえます','手芸店らしいヒントだ。'],['合印の数を\nかぞえてください','左右の見分け方らしい。'],['半分しかないものは\n「わ」で\nひらきます','わ？'],['はまった型紙を\nタップすると\nひらけます','タップ？'],['てれるので\nここまで','…てれるので？']]:S.phase===3&&S.stop?[['からまった糸は\nおわりから\nたどるのも 手です','たしかに。'],['あかりは\nゆっくり\nうごかしてください','メモが、すこし丁寧になった。'],['はこから\n上に むかって\nたどっても いいです','なるほど。'],['まちがえると\nからまります。\nわたしも\nからまりました','…からまった？']]:S.phase>=3?[['みないで','字が、すこしふるえている。'],['てれるので','…てれるので？']]:S.chart?[['編み図は\n下の段から\n編みます','メモの字が、すこし得意げだ。'],['「―」が、うら目。\nよこ線だけ\nかぞえてください','また変わっている。'],['1段めは「5」。\n2段めは「2」。\n3段めは…\nじぶんで どうぞ','ひつじの手に、えんぴつの粉。'],['てれるので\nもう みないで','…てれるので？']]:[['みないで\n\n（毛糸の棚を\nみてください）','どっちなんだ。'],['ひだりの棚です。\nわたしの うしろ。','たしかに、うしろに毛糸の棚がある。']];
     const h='h'+S.phase+(S.chart?1:0)+(S.stop?1:0)+(S.yel?1:0)+(S.pc?1:0),i=Math.min(cnt[h]||0,G.length-1);cnt[h]=(cnt[h]||0)+1;card(`<p class="memo">${G[i][0]}</p><p>${G[i][1]}</p>${X()}`,()=>mark('sheep'));sfx.odd()}}
 /* ---- しらべる：後半 ---- */
 const B={
